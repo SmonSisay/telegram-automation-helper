@@ -1,72 +1,154 @@
 # telegram-automation-helper
 
-Telegram **Chat Automation** keyword auto-reply — Android app (**Kemer Bet**) plus Windows/Linux Go poller (`kemer_tg.exe`).
+Automatic keyword replies for **your** Telegram account using Telegram’s official **Chat Automation** API (BotFather **Secretary Mode**). Nothing asks for your phone number, login code, or password.
 
-Go app (`kemer_tg.exe`). Replies in **your** private chats when someone says a keyword. Uses Telegram’s official **Chat Automation** (Secretary Mode / Bot API). No Premium. Never asks for a phone, login code, or password.
+Two clients share the same behavior:
 
-## Setup
+| Client | Where it runs | Best for |
+|--------|----------------|----------|
+| **Android app** | Phone (`android/`) | Run from the phone with a foreground service |
+| **Desktop poller** | Windows / Linux / macOS (Go) | PC or VPS that stays on |
 
-1. Create a bot with [@BotFather](https://t.me/BotFather) and enable **Secretary Mode**.
-2. Copy **only** `kemer_tg.exe` if you want — first run creates `.env` and `config/rules.json` in the **same folder as the exe**.
-3. Put `BOT_TOKEN=...` in that `.env` (not inside the exe — do not bake the token into the binary).
-4. **Settings → Chat Automation** → add the bot → allow replies.
-5. Run `kemer_tg.exe` again. Stop any other copy first.
+Use **one poller per bot token** at a time (do not run the Android app and the desktop poller together on the same token).
 
-Rebuild: `go test` then `go build -o kemer_tg.exe`
+---
 
-The window prints **KEMER BET**, then **Please wait until startup completes...**, then **Ready**. Close the window (X) or Ctrl+C to stop and drop the HTTP poll.
+## What it does
 
-From a **second** account, DM your personal user (not the bot) with a keyword such as `hi`.
+1. You create a bot and connect it under **Telegram → Settings → Chat Automation** (enable **reply to messages**).
+2. The app **polls** Telegram for `business_message` updates.
+3. When someone **DMs your personal account** (not the bot) with text that matches your rules, it sends your configured reply **as you**.
+4. **Optional (Android only):** if you save an agent-portal session link, the app can open that page periodically and tap **Extend session** while auto-reply is running.
 
-## Rules
+Inbound only · private chats · **one reply per minute** per chat and rule · respects Telegram’s 24-hour window for new chats.
 
-Edit `config/rules.json`. Leave `"keywords": []` to reply to **every incoming text** in authorized private chats (still 1-minute cooldown, still inbound-only). If keywords are set, matching is unchanged: `exact`, `contains_keyword`, or `contains_phrase`. Keyword rules beat an empty-keyword catch-all. Set `"paused": true` or type `pause`.
+---
 
-Commands: `status`, `pause`, `resume`, `disconnect`, `help`.
+## Quick start (Android)
 
-## Limits (Telegram)
+### 1. Install the APK
 
-- One connected bot per account.
-- Private chats you authorized, and only if they wrote in the last 24 hours.
-- HTTP 429: wait `retry_after`, retry once.
-- Same chat + same rule: one reply per minute.
+**From GitHub Actions (recommended)**
 
-## Data
+1. Open [**Actions**](https://github.com/SmonSisay/telegram-automation-helper/actions) → latest green **Build Android APK** run.
+2. Download artifact **`KemerBet-apk`** (zip).
+3. Unzip and install the `.apk` on your phone (allow install from unknown sources if prompted).
 
-- Bot token stays in `.env`.
-- `config/state.json` stores connection ids, processed `update_id`s, and last-reply times — not message text.
+You can also click **Run workflow** to build without pushing code.
 
-The text in `rules.json` is still your responsibility under Telegram’s content rules.
+### 2. Bot and Telegram setup
 
-## Android APK
+1. In [@BotFather](https://t.me/BotFather): create a bot, copy the **token**, turn on **Secretary Mode** / Chat Automation for business.
+2. On **Telegram Desktop** (easiest): **Settings → Chat Automation** → add your bot → allow **Reply to messages** → include the chats you need.
+3. Open the Android app → complete the wizard → paste the **bot token** → set **keywords** (or leave empty to reply to every message) → set the **reply text**.
 
-Folder: `android/`. Token and rules are **not** inside the APK. First launch is a wizard (welcome, bot token, Chat Automation steps, keywords/reply). The token is saved and used for polling. Settings leaves the token box empty; paste a new one there to replace it. The gear also edits keywords, the reply, and (optionally) a **kemeragent.com session link**. Home shows the KEMER BET ASCII art. Start runs a foreground poller (same official Bot API as the exe).
+### 3. Run
 
-### Android: kemeragent session extend
+Tap **Start auto-reply**. Keep the notification visible; disable battery optimization for the app if Android stops the service.
 
-In **Settings**, you can optionally paste your full agent link (`https://kemeragent.com/a/…`). **No link — session extend does nothing.** If a link is saved, it is stored in encrypted prefs (treat it like a password). Only `https://kemeragent.com/…` URLs are accepted. Use **Remove saved session link** to turn extend off.
+**Test:** from a second account, message **your user** (not the bot) with a keyword such as `hi`.
 
-While **Start auto-reply** is running and a link is saved, the app loads that page in a short-lived WebView about **30 seconds after start**, then about **every 30 minutes**, and tries to tap the available minutes control and **Extend session**. Status shows on the home screen and in the notification (for example `Extend: OK` or `Extend: button not found`). Saving a new link triggers an extend on the next service start (or when the poller restarts). Session extend does **not** run when auto-reply is stopped.
+### Settings
 
-If kemeragent.com changes its page layout, a future app update may be needed to adjust the click logic.
+- **Token:** leave blank to keep the saved token; paste a new one to replace it.
+- **Keywords / reply:** edit anytime; saving restarts the poller if it is already running.
+- **Agent session link (optional):** paste `https://kemeragent.com/a/…` only if you use that portal. **No link = extend does nothing.** Remove the saved link to turn it off. The URL is stored encrypted—treat it like a password.
 
-### Download APK (GitHub Actions)
+---
 
-Every push to `main` builds a signed debug-release APK in CI. To download it:
+## Quick start (desktop / Go)
 
-1. Open the repo on GitHub → **Actions**.
-2. Click the latest **Build Android APK** workflow run (green check).
-3. Scroll to **Artifacts** → download **KemerBet-apk** → unzip → install `KemerBet.apk` on your phone.
+Requirements: [Go 1.22+](https://go.dev/dl/)
 
-You can also run **Actions → Build Android APK → Run workflow** to build without pushing code.
+```bash
+git clone https://github.com/SmonSisay/telegram-automation-helper.git
+cd telegram-automation-helper
+go test ./...
+go build -o telegram-poller .
+```
 
-Build locally (needs Android SDK):
+First run creates `.env` and `config/rules.json` next to the binary.
+
+1. Put `BOT_TOKEN=...` in `.env`.
+2. Connect the bot under **Chat Automation** (same as Android).
+3. Run `./telegram-poller` (or your chosen binary name).
+
+**Console commands:** `status` · `pause` · `resume` · `help` · `disconnect` (instructions only; disconnect in Telegram settings).
+
+---
+
+## Rules (`config/rules.json`)
+
+```json
+{
+  "paused": false,
+  "rules": [
+    {
+      "id": "welcome",
+      "name": "Welcome",
+      "keywords": ["hi", "hello"],
+      "response": "Your reply text here",
+      "enabled": true,
+      "matchType": "contains_keyword"
+    }
+  ]
+}
+```
+
+| Field | Meaning |
+|-------|--------|
+| `keywords` | Empty list = match **every** inbound message (catch-all). Keyword rules win over catch-all. |
+| `matchType` | `exact` · `contains_keyword` (word boundary) · `contains_phrase` |
+| `paused` | `true` stops all auto-replies |
+
+On Android, the wizard/settings screen edits the primary rule; the same JSON format is used internally.
+
+---
+
+## Telegram limits
+
+- One connected automation bot per account.
+- Replies only in **private** chats you authorized; Telegram may block chats with no message in the last **24 hours**.
+- On HTTP **429**, the client waits `retry_after` and retries once.
+- Reply content must follow [Telegram’s rules](https://core.telegram.org/bots/faq); you are responsible for your messages.
+
+---
+
+## Privacy and local data
+
+| Stored | Where | Contents |
+|--------|--------|----------|
+| Bot token | Android encrypted prefs / desktop `.env` | Secret—never commit |
+| Rules | `config/rules.json` or app storage | Keywords and reply text |
+| State | `config/state.json` (desktop) | Connection IDs, update IDs, cooldown timestamps—**not** message bodies |
+
+---
+
+## Build Android APK locally
+
+Needs Android SDK 34 and JDK 17:
 
 ```bash
 cd android
-gradlew.bat assembleRelease
+chmod +x gradlew
+./gradlew assembleRelease
 ```
 
-That overwrites `KemerBet.apk`. Sideload: copy it to the phone → open it → allow install from this source. Open Kemer Bet, finish the wizard, then Start. Connect Chat Automation on **Telegram Desktop** — the phone Chatbots screen may ask for Premium. Do not run the exe and the APK at the same time. Keep the phone awake or ignore battery optimization for the app so Android does not kill the poller.
+The release APK is copied to the repository root as `KemerBet.apk` (legacy filename from the build script).
 
-**Manual check (session extend):** Settings → paste kemeragent link, Save → Start → wait ~30s → confirm notification/status shows an extend attempt; send a Telegram test keyword and confirm auto-reply still works; remove the saved link and confirm no further `Extend:` lines while running.
+---
+
+## Repository layout
+
+```
+├── android/          # Android app (Kotlin)
+├── config/rules.json # Default rules (embedded in Go binary on first run)
+├── *.go              # Desktop poller
+└── .github/workflows # CI: build APK on push to main
+```
+
+---
+
+## License
+
+Use and modify for your own automation. Not affiliated with Telegram.
