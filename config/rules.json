@@ -1,0 +1,23 @@
+{
+  "paused": false,
+  "rules": [
+    {
+      "id": "deposit-welcome",
+      "name": "Welcome / deposit",
+      "keywords": [
+        "hi",
+        "hello",
+        "hey",
+        "selam",
+        "salem",
+        "ሰላም",
+        "deposit",
+        "kemer",
+        "hi kemer"
+      ],
+      "response": "🔱☘ KEMER.CO | AGENT 360☘👋 ሰላም! እንኳን ወደ AGENT 360 በደህና መጡ ::\n🚀 AGENT 360— 24/7 ACTIVE‎💎\n━━━━━━━━━━━━━━━━━━━━━━━━━━━\n         💎 PREMIUM DEPOSIT OPTIONS\n\n         🏦 BANK TRANSFER / BANKING\n\n🏛️ CBE  BANK➡️1000754671568\n🏛️ DASHENBANK➡️5105111779011\n🏛️ WEGAGEN BANK➡️1154782230101\n\n              📲 MOBILE PAYMENT\n\n📱CBE BIRR ➡️0934735874\n📱 TELEBIRR ➡️0999693436\n📱 E-BIRR ➡️0934735874\n\n                 ⚜️ ACCOUNT NAME\n\n🔱👨💻 ➡️Aron Teweldebrehan Abreha⬅️🔱\n\n✅ After Deposit ➜ 📸 Receipt:\n⏰ Used / Expired or 20 + Minutes Receipts ❌ Not Accepted ‼️\n━━━━━━━━━━━━━━━━━━━━━━━━━━━\n🟢 24/7 ACTIVE • ⚡ Fast Deposit • 💸 Instant Withdraw • 🔒 Safe & Trusted🌟\n🙏 Thank You For Choosing Us! ❤️\n🍀 Best of Luck & Win Big! 🎉🎯\n━━━━━━━━━━━━━━━━━━━━━━━━━━━",
+      "enabled": true,
+      "matchType": "contains_keyword"
+    }
+  ]
+}

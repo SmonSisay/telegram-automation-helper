@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Kemer Bet</string>
+    <string name="ascii_banner">" ██╗  ██╗███████╗███╗   ███╗███████╗██████╗\n ██║ ██╔╝██╔════╝████╗ ████║██╔════╝██╔══██╗\n █████╔╝ █████╗  ██╔████╔██║█████╗  ██████╔╝\n ██╔═██╗ ██╔══╝  ██║╚██╔╝██║██╔══╝  ██╔══██╗\n ██║  ██╗███████╗██║ ╚═╝ ██║███████╗██║  ██║\n ╚═╝  ╚═╝╚══════╝╚═╝     ╚═╝╚══════╝╚═╝  ╚═╝\n\n██████╗ ███████╗████████╗\n██╔══██╗██╔════╝╚══██╔══╝\n██████╔╝█████╗     ██║\n██╔══██╗██╔══╝     ██║\n██████╔╝███████╗   ██║\n╚═════╝ ╚══════╝   ╚═╝"</string>
+    <string name="welcome_title">Welcome to KEMER BET</string>
+    <string name="welcome_body">Keyword auto-reply for your Telegram account using official Chat Automation. This app never asks for your phone login code.</string>
+    <string name="token_title">Bot token</string>
+    <string name="token_hint">Paste BOT_TOKEN from BotFather</string>
+    <string name="token_replace_hint">Paste a new bot token to replace the saved one. Leave blank to keep it.</string>
+    <string name="token_help">Create a bot in @BotFather and enable Secretary Mode (Chat Automation). Do not paste a phone number or login code.</string>
+    <string name="connect_title">Connect the bot to your Telegram account</string>
+    <string name="connect_body">This app cannot attach the bot by itself. On a computer, open Telegram Desktop:\n\n1. Settings → Chat Automation (not Business → Chatbots — that asks for Premium on some phones).\n2. Add this bot.\n3. Turn on Reply to messages.\n4. Include new chats (and existing chats if you need them).\n\nThen tap Next.</string>
+    <string name="rules_title">Keywords and reply</string>
+    <string name="keywords_hint">Keywords, comma-separated. Leave empty to reply to every inbound text.</string>
+    <string name="response_hint">The message to send</string>
+    <string name="next">Next</string>
+    <string name="back">Back</string>
+    <string name="save">Save</string>
+    <string name="start">Start auto-reply</string>
+    <string name="stop">Stop</string>
+    <string name="settings">Settings</string>
+    <string name="notif_title">Kemer Bet auto-reply is on</string>
+    <string name="notif_text">Official Chat Automation poller is running</string>
+    <string name="session_link_label">Agent session link</string>
+    <string name="session_link_hint">Paste https://kemeragent.com/a/… from the agent portal</string>
+    <string name="session_link_help">Optional. If you paste a link and save, Kemer Bet extends that kemeragent session every 30 minutes while auto-reply is running. No link — nothing happens. The link is secret — do not share it.</string>
+    <string name="session_link_remove">Remove saved session link</string>
+    <string name="session_link_saved_hint">A link is already saved (paste a new one to replace it)</string>
+    <string name="session_extend_last">Last extend: %1$s — %2$s</string>
+    <string name="session_extend_last_never">Last extend: never</string>
+    <string name="session_link_invalid">Link must be https://kemeragent.com/…</string>
+</resources>

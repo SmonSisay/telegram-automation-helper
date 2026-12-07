@@ -1,0 +1,9 @@
+.env
+config/state.json
+config/*.tmp
+*.tmp
+
+# Built binaries (CI produces the APK; build Go locally)
+KemerBet.apk
+kemer_tg.exe
+demo-settings-preview.html

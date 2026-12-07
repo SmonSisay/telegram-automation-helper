@@ -1,0 +1,6 @@
+#!/bin/sh
+if grep -qiE "^co-authored-by:.*cursor" "$1"; then
+  echo "Remove Co-authored-by Cursor before committing." >&2
+  exit 1
+fi
+exit 0
